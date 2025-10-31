@@ -67,10 +67,11 @@ The pipeline included:
    - Standardization of all features (to normalize scale before model fitting).
 
 2. **Model Selection and Hyperparameter Tuning**
-   Three regression models were evaluated:
-   - **Ridge Regression** – with varying regularization strength (`alpha`)
-   - **Random Forest Regressor** – with different numbers of trees, depths, and split criteria
-   - **Multilayer Perceptron (MLP) Regressor** – with various hidden-layer sizes, activation functions, and solvers
+   Three regression models were evaluated, each with a wide range of hyperparameter combinations to explore different model behaviors:
+
+   - **Ridge Regression** – tested different regularization strengths (`alpha`), polynomial degrees (1–2), interaction terms, and intercept fitting options.
+   - **Random Forest Regressor** – tuned the number of trees (100–2000), maximum depth, minimum split and leaf sizes, feature selection strategies (`sqrt`, `log2`, or fraction), bootstrap sampling, and pruning parameters (`min_impurity_decrease`, `ccp_alpha`).
+   - **Multilayer Perceptron (MLP) Regressor** – experimented with multiple network architectures (1–3 hidden layers, 6–16 neurons per layer), activation functions (`relu`, `tanh`), solvers (`adam`, `lbfgs`), L2 regularization strengths (`alpha`), learning rate strategies (`constant`, `adaptive`), and initial learning rates (1e-4 to 1e-1).
 
    For each model, a **cross-validated hyperparameter search** was performed using  
    `GridSearchCV` and `RandomizedSearchCV`, depending on the model’s complexity.  
@@ -85,15 +86,13 @@ The pipeline included:
 
 ### Results
 
-### Results
-
 | Model | CV MSE | CV R² | Test MSE | Test R² |
 |:------|--------:|------:|---------:|--------:|
 | **Ridge Regression** | 6.27 | 0.87 | – | – |
 | **MLP Regressor** | 5.94 | 0.88 | – | – |
 | **Random Forest Regressor** | **5.23** | **0.91** | **24.28** | **0.91** |
 
-- The **Random Forest Regressor** achieved the best cross-validated performance and maintained excellent accuracy on the unseen test data.
+- The **Random Forest Regressor** achieved the best cross-validation performance and maintained excellent accuracy on the unseen test data.
 - The **R² = 0.91** indicates that the model explains approximately **91% of the variance** in compressive strength.
 - The consistency between cross-validation and test results confirms that the model **generalizes well** and is **not overfitting**.
 
@@ -121,3 +120,13 @@ Residuals are centered around zero, confirming that the model’s predictions ar
 - The preprocessing and modeling pipeline ensures **leakage-free, reproducible model training**.
 - **Random Forest** provides the best balance of bias and variance for this dataset.  
 - The model can **accurately predict concrete compressive strength** across the full range of mixtures and curing ages, achieving consistent cross-validation and test-set results.
+
+---
+
+## Model File and Reproducibility
+
+The final trained model (`concrete_RandomForest.joblib`) is tracked using **[Git Large File Storage (Git LFS)](https://git-lfs.github.com/)** to handle its larger size efficiently.  
+If you have Git LFS installed, the file will be downloaded automatically when you clone the repository:
+
+```bash
+git clone https://github.com/ApostolosApostolou/concrete-strength-prediction-model-training.git
